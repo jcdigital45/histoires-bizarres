@@ -1,0 +1,81 @@
+{
+  "titre": "La cloche qui faisait payer les retards",
+  "script": "Dans un petit village, une cloche sonne chaque matin à sept heures pile. Celui qui arrive après la cloche paie une amende : cinq cents francs. Un jour, le vieux Koffi remarque un détail. La cloche ne sonne jamais à l'heure exacte. Elle sonne quand le sonneur se réveille ! Alors Koffi offre au sonneur un réveil tout neuf. Le lendemain, la cloche sonne enfin à sept heures. Et devine qui arrive en retard ? Le chef du village. Cinq cents francs, s'il vous plaît.",
+  "graine": 58,
+  "musique": [
+    {"a": "Dans", "ambiance": "curieux", "energie": 0.55},
+    {"a": "Un", "ambiance": "tendu", "energie": 0.35},
+    {"a": "Alors", "ambiance": "joueur", "energie": 0.75},
+    {"a": "Et", "ambiance": "joueur", "energie": 0.9}
+  ],
+  "personnages": {
+    "koffi": {"role": "ancien", "chapeau": "paille", "cheveux": "court", "couleur_cheveux": "#d9d2c5", "tenue": "boubou", "haut": "#2a9d8f", "accent": "#f2c230", "moustache": true},
+    "sonneur": {"role": "adulte", "chapeau": "bonnet", "couleur_chapeau": "#7b4bc4", "tenue": "tshirt", "haut": "#e0663a", "bas": "#34405a"},
+    "chef": {"role": "adulte", "chapeau": "couronne", "tenue": "boubou", "haut": "#d8432b", "accent": "#f2c230", "corpulence": 1.15, "barbe": true}
+  },
+  "scenes": [
+    {
+      "debut": "Dans", "decor": "campagne", "palette": "amber", "accent": "teal", "lumiere": "coucher", "enseigne": "MAIRIE",
+      "objets": [{"type": "cloche", "x": 1.5, "z": -1.5, "taille": 1.2}, {"type": "horloge", "x": 1.5, "y": 3.4, "z": -1.6}, {"type": "panneau", "x": -1.8, "z": -0.8, "texte": "AMENDE\n500 F"}],
+      "persos": [{"id": "koffi", "x": -0.4, "z": 0.6}],
+      "plans": [
+        {"a": "Dans", "cadre": "aerien", "cible": [0, 0, -1], "mouvement": "avant"},
+        {"a": "cloche", "cadre": "objet", "cible": "objet:0", "mouvement": "fixe"},
+        {"a": "Celui", "cadre": "moyen", "cible": "koffi", "angle": 15},
+        {"a": "amende", "cadre": "objet", "cible": "objet:2", "mouvement": "fixe", "transition": "flash"}
+      ],
+      "actions": [{"a": "Celui", "qui": "koffi", "visage": "inquiet", "bras": "penser"}],
+      "effets": [{"a": "sonne", "type": "anneau", "ou": [1.5, 2.3, -1.5]}],
+      "sons": [{"a": "sonne", "type": "carillon"}, {"a": "cinq", "type": "caisse"}]
+    },
+    {
+      "debut": "Un", "decor": "piece", "theme": "chambre", "palette": "indigo", "accent": "amber", "lumiere": "nuit",
+      "persos": [{"id": "sonneur", "x": -1.8, "z": -1.2, "visage": "endormi"}, {"id": "koffi", "x": 1.6, "z": 0.8, "regard": "sonneur"}],
+      "plans": [
+        {"a": "Un", "cadre": "moyen", "cible": "koffi", "transition": "fouet"},
+        {"a": "ne", "cadre": "serre", "cible": "koffi", "mouvement": "fixe"},
+        {"a": "Elle", "cadre": "moyen", "cible": "sonneur", "angle": -20},
+        {"a": "réveille", "cadre": "tres_serre", "cible": "sonneur", "mouvement": "fixe", "secousse": true}
+      ],
+      "actions": [
+        {"a": "remarque", "qui": "koffi", "visage": "malin", "bras": "pointer"},
+        {"a": "réveille", "qui": "sonneur", "visage": "choque", "bras": "brasleves", "saut": true}
+      ],
+      "effets": [{"a": "Elle", "type": "zzz", "sur": "sonneur"}, {"a": "remarque", "type": "idee", "sur": "koffi"}],
+      "sons": [{"a": "réveille", "type": "boing"}]
+    },
+    {
+      "debut": "Alors", "decor": "marche", "palette": "green", "accent": "orange", "lumiere": "jour",
+      "objets": [{"type": "boite", "x": 0.2, "y": 1.0, "z": 0.7, "largeur": 0.35, "hauteur": 0.3, "profondeur": 0.2, "couleur": "#d8432b", "texte": "RÉVEIL"}],
+      "persos": [{"id": "koffi", "x": -0.6, "z": 0.5, "regard": "sonneur"}, {"id": "sonneur", "x": 0.9, "z": 0.5, "regard": "koffi"}],
+      "plans": [
+        {"a": "Alors", "cadre": "large", "cible": [0.15, 1.1, 0.5], "distance": 5.5, "transition": "fondu"},
+        {"a": "réveil", "cadre": "objet", "cible": "objet:0", "mouvement": "fixe"}
+      ],
+      "actions": [
+        {"a": "Alors", "qui": "koffi", "visage": "sourire", "bras": "tendre"},
+        {"a": "réveil", "qui": "sonneur", "visage": "content", "bras": "applaudir"}
+      ],
+      "effets": [{"a": "neuf", "type": "etincelles", "ou": [0.2, 1.4, 0.7]}],
+      "sons": [{"a": "neuf", "type": "scintille"}]
+    },
+    {
+      "debut": "Le", "decor": "campagne", "palette": "blue", "accent": "amber", "lumiere": "jour", "enseigne": "MAIRIE",
+      "objets": [{"type": "cloche", "x": 1.5, "z": -1.5, "taille": 1.2}, {"type": "pieces", "x": -0.2, "y": 1.0, "z": 1.0, "nombre": 12}],
+      "persos": [{"id": "chef", "x": -3, "z": 0.2}, {"id": "koffi", "x": 1.2, "z": 0.9, "regard": "chef"}],
+      "plans": [
+        {"a": "Le", "cadre": "objet", "cible": "objet:0", "transition": "fouet"},
+        {"a": "devine", "cadre": "large", "cible": [-1, 1, 0.3], "distance": 7, "mouvement": "fixe"},
+        {"a": "chef", "cadre": "serre", "cible": "chef", "mouvement": "fixe"},
+        {"a": "Cinq", "cadre": "moyen", "cible": "koffi", "mouvement": "arriere"}
+      ],
+      "actions": [
+        {"a": "devine", "qui": "chef", "visage": "inquiet", "marche": [[-0.6, 0.4]], "duree": 1.6},
+        {"a": "chef", "qui": "chef", "visage": "choque", "bras": "desespoir"},
+        {"a": "Cinq", "qui": "koffi", "visage": "malin", "bras": "paume"}
+      ],
+      "effets": [{"a": "chef", "type": "sueur", "sur": "chef"}, {"a": "plaît", "type": "pieces", "ou": [-0.2, 1.8, 1.0]}],
+      "sons": [{"a": "sonne", "type": "carillon"}, {"a": "chef", "type": "tambour"}, {"a": "plaît", "type": "ding"}]
+    }
+  ]
+}
